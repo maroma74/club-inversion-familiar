@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/auth";
-import { fetchCryptoHistory, fetchHistory, isRange, RANGE_LABEL, rangeSessions, type Range, type WatchKind } from "@/lib/stocks";
+import { fetchCryptoHistory, fetchHistory, isRange, MIN_HISTORY_SESSIONS, RANGE_LABEL, rangeSessions, type Range, type WatchKind } from "@/lib/stocks";
 import { analyze, type Verdict } from "@/lib/technical";
 import { getClubRecommendation } from "@/lib/club";
 import { eur, num, signed } from "@/lib/format";
@@ -42,7 +42,8 @@ export async function StockDetail({ symbol: rawSymbol, range: rawRange, kind, pe
   if (commodity && !info) notFound(); // solo las materias primas del catálogo del club
   const [cryptoRes, stockHist, club] = await Promise.all([
     crypto ? fetchCryptoHistory(symbol, range) : Promise.resolve(null),
-    crypto ? Promise.resolve(null) : fetchHistory(symbol, range),
+    // La ficha acepta historiales cortos (empresas que llevan poco en bolsa); los análisis que necesitan más, avisan
+    crypto ? Promise.resolve(null) : fetchHistory(symbol, range, 2),
     symbol.startsWith("^") ? Promise.resolve(null) : getClubRecommendation(symbol, { withNews: true }),
   ]);
   const hist = crypto ? (cryptoRes?.hist ?? null) : stockHist;
@@ -68,6 +69,7 @@ export async function StockDetail({ symbol: rawSymbol, range: rawRange, kind, pe
   };
   const isIndex = symbol.startsWith("^");
   const distance = (lvl: number | null) => (lvl === null ? null : lvl / a.last - 1);
+  const shortHistory = !crypto && hist.candles.length < MIN_HISTORY_SESSIONS;
 
   return (
     <>
@@ -88,6 +90,12 @@ export async function StockDetail({ symbol: rawSymbol, range: rawRange, kind, pe
           {!isIndex && <Link href={`/operaciones?activo=${encodeURIComponent(hist.symbol)}#operar`} className="btn-secondary">Operar, tras explicarlo</Link>}
         </div>
       </header>
+
+      {shortHistory && (
+        <p className="mb-4 rounded-lg border border-amber-300 bg-amber-50 px-4 py-2 text-sm text-amber-800">
+          Lleva poco tiempo cotizando: solo hay {hist.candles.length} {unit} de historial. Los indicadores que necesitan más datos aparecen en blanco y la Recomendación del Club no se calcula hasta que haya al menos {MIN_HISTORY_SESSIONS}. Con tan poco recorrido, el precio dice más de las expectativas que del negocio: mira sus cuentas y su cartera de clientes.
+        </p>
+      )}
 
       {cryptoRes?.fallback && (
         <p className="mb-4 rounded-lg border border-amber-300 bg-amber-50 px-4 py-2 text-sm text-amber-800">Yahoo Finance no tiene el par de {symbol} en euros: el análisis se calcula sobre {cryptoRes.usedSymbol} y los precios están en dólares.</p>

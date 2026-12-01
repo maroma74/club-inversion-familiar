@@ -82,10 +82,10 @@ test("la firma: club, familia firmante o anónima", () => {
 
 // ----------------------------------------------------------------- las 20 propuestas del club
 
-test("hay 20 propuestas del club con identificadores y títulos únicos", () => {
-  assert.equal(PROPOSALS.length, 20);
-  assert.equal(new Set(PROPOSALS.map((p) => p.slug)).size, 20);
-  assert.equal(new Set(PROPOSALS.map((p) => p.title)).size, 20);
+test("hay 24 propuestas del club con identificadores y títulos únicos", () => {
+  assert.equal(PROPOSALS.length, 24);
+  assert.equal(new Set(PROPOSALS.map((p) => p.slug)).size, 24);
+  assert.equal(new Set(PROPOSALS.map((p) => p.title)).size, 24);
 });
 
 test("todas las propuestas del club cumplen la normativa y tienen texto neutro", () => {

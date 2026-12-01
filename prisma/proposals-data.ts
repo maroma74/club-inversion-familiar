@@ -1,5 +1,5 @@
 /**
- * Las 20 propuestas del club para el repositorio. Texto neutro (sin meses, años ni referencias a periodos), riesgo
+ * Las 24 propuestas del club para el repositorio. Texto neutro (sin meses, años ni referencias a periodos), riesgo
  * etiquetado, una nota de «qué investigar» por valor y la lección con la estructura del club: idea, opciones, qué
  * investigar, idea clave y cómo decidir. Todos los valores cotizan en Yahoo Finance y las materias primas están en el
  * catálogo del club. Las pruebas (src/lib/proposals.test.ts) comprueban que cumplen la normativa.
@@ -757,6 +757,164 @@ Seis grandes empresas estadounidenses, con datos de beneficios completos para ca
 
 ## Cómo decidir
 Elige entre una y tres. Para cada una, cita el percentil, la tendencia del beneficio y un riesgo. Si eliges una acción que el indicador marca como cara o neutral, explica qué otra razón tienes para comprarla. Compara tu elección con la señal de la Recomendación del Club.
+
+${AVISO}`,
+  },
+  // 21 --------------------------------------------------------------
+  {
+    slug: "inteligencia-artificial-modelos-nubes-y-chips",
+    title: "Inteligencia artificial: modelos, nubes y chips",
+    theme: "Tecnología",
+    risk: 5,
+    minChoices: 1,
+    maxChoices: 3,
+    options: [
+      { symbol: "ANT", name: "Anthropic", kind: "STOCK", note: "Crea los modelos Claude. Lleva poco tiempo en bolsa y no tiene historial de beneficios que comparar: mira cuánto crecen sus ingresos, cuánto gasta en computación y qué parte del precio es expectativa de futuro." },
+      { symbol: "NVDA", name: "NVIDIA", kind: "STOCK", note: "Vende los chips con los que se entrenan y ejecutan los modelos. Investiga su cuota de mercado, sus márgenes y qué pasaría si sus grandes clientes diseñan sus propios chips." },
+      { symbol: "MSFT", name: "Microsoft", kind: "STOCK", note: "Alquila computación en su nube (Azure) y vende la IA integrada en sus programas. Separa cuánto gana ya con la IA de cuánto invierte en centros de datos." },
+      { symbol: "GOOGL", name: "Alphabet (Google)", kind: "STOCK", note: "Tiene sus propios modelos (Gemini) y es uno de los grandes accionistas de Anthropic. Pregúntate si la IA amenaza o refuerza su negocio de búsqueda y publicidad." },
+      { symbol: "AMZN", name: "Amazon", kind: "STOCK", note: "Su nube (AWS) ejecuta modelos de otras empresas y es uno de los mayores accionistas de Anthropic. Compara el crecimiento de la nube con el del comercio electrónico." },
+      { symbol: "TSM", name: "Taiwan Semiconductor (TSMC)", kind: "STOCK", note: "Fabrica físicamente los chips de casi todos los demás. Entiende el riesgo geopolítico de Taiwán y por qué es el eslabón más difícil de sustituir de toda la cadena." },
+    ],
+    lesson: `## La idea
+Cuando hablas con una inteligencia artificial, detrás hay una cadena entera de empresas: quien **crea el modelo**, quien **alquila los ordenadores** donde se ejecuta, quien **diseña los chips** y quien **los fabrica**. En la fiebre del oro, muchos buscadores se arruinaron y quienes vendían picos y palas se hicieron ricos. Esta propuesta sirve para preguntarte **en qué eslabón de la cadena está el beneficio** y cuánto de cada precio es ya una apuesta por el futuro. Es una de las carteras de **mayor riesgo** del repositorio: valoraciones muy exigentes y una empresa que lleva muy poco tiempo cotizando.
+
+## Las opciones
+- **ANT**: crea los modelos. Es la única del grupo que no es una gran tecnológica consolidada.
+- **NVDA**: diseña los chips que todos necesitan.
+- **TSM**: los fabrica.
+- **MSFT, AMZN, GOOGL**: alquilan la computación en sus nubes y, además, invierten en los creadores de modelos (Amazon y Google son accionistas de Anthropic).
+
+## Qué investigar antes de decidir
+1. Dibuja la cadena: ¿a quién le paga cada empresa y quién le paga a ella? Quien está en medio y es difícil de sustituir suele tener los mejores márgenes.
+2. En la ficha de cada una, mira el **PER histórico** y la volatilidad. En ANT no habrá historial: fíjate en el crecimiento de ingresos y en el gasto, y acepta que la valoración es una apuesta.
+3. Una empresa que lleva poco tiempo en bolsa tiene particularidades: sus primeros accionistas no pueden vender durante un plazo inicial, y cuando ese plazo termina puede haber mucha oferta de acciones. Investiga qué es el **periodo de bloqueo**.
+4. Piensa en la competencia: los modelos se parecen cada vez más entre sí; los chips y las fábricas, no. ¿Dónde es más fácil que aparezca un rival?
+5. Compara la Recomendación del Club con el sentimiento de las noticias: en los sectores de moda suelen ir de la mano, y eso es una señal de prudencia.
+
+> **Idea clave:** que una tecnología vaya a cambiar el mundo no te dice qué empresa ganará dinero con ella ni si ese dinero ya está pagado en el precio.
+
+## Cómo decidir
+Elige entre una y tres. Si eliges la creadora de modelos, explica qué sabes de cómo gana dinero y qué perderías si la competencia iguala sus modelos. Si eliges chips o nube, explica por qué ese eslabón está más protegido. En cualquier caso, decide cuánto de tu cartera total pondrías en un solo sector tan de moda, y qué dato te haría reducir posición.
+
+| Eslabón | Ejemplos | Qué lo protege | Qué lo amenaza |
+|---|---|---|---|
+| Modelos | ANT | Calidad del modelo y clientes | Rivales que igualan el modelo, coste de computación |
+| Nube | MSFT, AMZN, GOOGL | Clientes cautivos y escala | Inversión enorme en centros de datos |
+| Chips | NVDA | Software y ventaja técnica | Chips propios de los clientes |
+| Fábricas | TSM | Casi nadie más sabe hacerlo | Geopolítica |
+
+${AVISO}`,
+  },
+  // 22 --------------------------------------------------------------
+  {
+    slug: "pagos-digitales-quien-gana-con-cada-tarjeta",
+    title: "Pagos digitales: quién gana cada vez que pagas con tarjeta",
+    theme: "Sectores",
+    risk: 3,
+    minChoices: 1,
+    maxChoices: 3,
+    options: [
+      { symbol: "V", name: "Visa", kind: "STOCK", note: "Red de pagos: cobra una pequeña comisión por cada operación y no presta dinero. Mira sus márgenes, altísimos, y cuántas operaciones procesa en un año." },
+      { symbol: "MA", name: "Mastercard", kind: "STOCK", note: "Compite con Visa con el mismo modelo de red. Compara el crecimiento de las dos y su PER: ¿por qué el mercado paga tanto por cada euro de beneficio?" },
+      { symbol: "PYPL", name: "PayPal", kind: "STOCK", note: "Monedero digital y pagos por internet. Investiga por qué su acción ha seguido una trayectoria tan distinta de la de las redes y cómo compite con bancos y grandes tecnológicas." },
+      { symbol: "AXP", name: "American Express", kind: "STOCK", note: "Emite sus propias tarjetas y presta dinero a sus clientes, así que asume riesgo de impago. Compara ese modelo con el de Visa y Mastercard." },
+      { symbol: "ADYEN.AS", name: "Adyen", kind: "STOCK", note: "Plataforma europea que procesa los pagos de grandes comercios y plataformas. Mira su crecimiento, sus márgenes y qué pasa cuando los clientes grandes negocian comisiones a la baja." },
+    ],
+    lesson: `## La idea
+Cada vez que alguien paga con tarjeta o con el móvil, una parte diminuta de ese dinero se reparte entre varias empresas. Multiplicado por miles de millones de operaciones, ese **peaje invisible** es uno de los negocios más rentables del mundo. Esta propuesta sirve para entender la diferencia entre una **red** (que cobra por conectar y no arriesga dinero) y un **emisor o un procesador** (que presta, asume impagos o compite por precio).
+
+## Las opciones
+- **V, MA**: las dos grandes redes de pago del mundo.
+- **AXP**: emite tarjetas, presta dinero y gana con las cuotas y los intereses.
+- **PYPL**: pagos por internet y monedero digital.
+- **ADYEN**: procesador europeo para grandes comercios.
+
+## Qué investigar antes de decidir
+1. En la ficha de cada una, compara el **PER histórico** y el crecimiento de ingresos: las redes suelen cotizar caras porque crecen con el consumo mundial sin casi invertir.
+2. Averigua quién asume el riesgo de impago en cada modelo: una red no presta; un emisor sí.
+3. Investiga las amenazas: regulación de las comisiones, pagos instantáneos entre cuentas (como los que ya usas con el móvil) y las monedas digitales.
+4. Mira la volatilidad: un negocio estable no significa una acción tranquila si está muy cara.
+
+> **Idea clave:** el mejor negocio no siempre es el que más vende, sino el que cobra un poco a todos sin arriesgar casi nada.
+
+## Cómo decidir
+Elige entre una y tres. Explica qué modelo prefieres (red, emisor o procesador) y por qué; cita el PER y una amenaza concreta. Si eliges una red, di qué precio te parecería ya demasiado alto; si eliges un emisor, qué pasaría con sus beneficios en una recesión.
+
+${AVISO}`,
+  },
+  // 23 --------------------------------------------------------------
+  {
+    slug: "entretenimiento-peliculas-musica-y-videojuegos",
+    title: "Entretenimiento: películas, música y videojuegos",
+    theme: "Sectores",
+    risk: 4,
+    minChoices: 1,
+    maxChoices: 3,
+    options: [
+      { symbol: "NFLX", name: "Netflix", kind: "STOCK", note: "Suscripciones de vídeo. Mira cuántos suscriptores tiene, cuánto gasta en contenido y si la publicidad le abre una segunda fuente de ingresos." },
+      { symbol: "DIS", name: "Disney", kind: "STOCK", note: "Parques, cine, series y deporte en una sola empresa. Separa qué división gana dinero de verdad y cuál todavía pierde." },
+      { symbol: "SPOT", name: "Spotify", kind: "STOCK", note: "Música por suscripción. Investiga qué parte de cada euro se va a las discográficas y si consigue mejores márgenes con podcasts y audiolibros." },
+      { symbol: "RBLX", name: "Roblox", kind: "STOCK", note: "Plataforma de juegos creados por sus propios usuarios, con un público muy joven. Pregúntate cómo gana dinero y por qué puede crecer mucho en usuarios sin tener beneficio." },
+      { symbol: "NTDOY", name: "Nintendo (ADR)", kind: "STOCK", note: "Acción japonesa que cotiza en EE. UU. como ADR. Estudia cómo dependen sus resultados del ciclo de vida de cada consola y del tipo de cambio del yen." },
+      { symbol: "TTWO", name: "Take-Two Interactive", kind: "STOCK", note: "Dueña de grandes sagas de videojuegos. Mira cuánto depende de unos pocos lanzamientos y qué pasa con sus ventas en los años sin un estreno importante." },
+    ],
+    lesson: `## La idea
+Probablemente usas alguno de estos productos casi a diario. Eso te da una ventaja: entiendes el producto. Pero también una trampa: **que algo te encante no significa que su empresa gane dinero con ello**. En el entretenimiento conviven dos modelos muy distintos: el de **suscripción**, con ingresos previsibles, y el de **éxitos**, que depende de que la próxima película, consola o juego funcione.
+
+## Las opciones
+- **NFLX, SPOT**: suscripciones, ingresos recurrentes.
+- **DIS**: un poco de todo: parques, cine, televisión y suscripción.
+- **NTDOY, TTWO**: videojuegos que dependen de lanzamientos.
+- **RBLX**: plataforma joven que crece en usuarios antes que en beneficios.
+
+## Qué investigar antes de decidir
+1. Busca las cifras que importan en cada modelo: **suscriptores** e ingreso por usuario en los de suscripción; **ventas por lanzamiento** en los de éxitos.
+2. Mira cuánto cuesta el contenido: series, licencias musicales o desarrollo de un juego. Un ingreso grande con un coste enorme no es un buen negocio.
+3. En la ficha, compara el **PER histórico** y la volatilidad: las empresas de éxitos se mueven mucho con cada estreno.
+4. Pregúntate quién tiene el poder: ¿la plataforma o quien crea el contenido (artistas, estudios, creadores)?
+
+> **Idea clave:** conocer un producto como usuario es un punto de partida, no un análisis: faltan los números.
+
+## Cómo decidir
+Elige entre una y tres. Explica si prefieres la previsibilidad de la suscripción o el potencial de los éxitos, y justifícalo con una cifra de negocio, no con tus gustos. Di qué dato (bajas de suscriptores, un lanzamiento fallido, un coste que se dispara) te haría cambiar de opinión.
+
+${AVISO}`,
+  },
+  // 24 --------------------------------------------------------------
+  {
+    slug: "coches-electricos-y-el-futuro-del-automovil",
+    title: "Coches eléctricos y el futuro del automóvil",
+    theme: "Sectores",
+    risk: 4,
+    minChoices: 1,
+    maxChoices: 3,
+    options: [
+      { symbol: "TSLA", name: "Tesla", kind: "STOCK", note: "Eléctricos, baterías y promesas de conducción autónoma y robots. Separa lo que ya vende de lo que promete, y compara su PER con el de cualquier otro fabricante." },
+      { symbol: "BYDDY", name: "BYD (ADR)", kind: "STOCK", note: "El gran fabricante chino de eléctricos e híbridos, cotizado en EE. UU. como ADR. Mira sus volúmenes, sus precios bajos y los aranceles que le ponen Europa y EE. UU." },
+      { symbol: "TM", name: "Toyota", kind: "STOCK", note: "El mayor fabricante del mundo apostó por los híbridos antes que por el eléctrico puro. Pregúntate si ir despacio fue prudencia o retraso, y mira sus márgenes." },
+      { symbol: "VOW3.DE", name: "Volkswagen", kind: "STOCK", note: "El gran grupo europeo. Investiga su deuda, el coste de su transición al eléctrico y la competencia china en su propio mercado." },
+      { symbol: "STLAM.MI", name: "Stellantis", kind: "STOCK", note: "Peugeot, Fiat, Opel y Jeep en un solo grupo. Cotiza con un PER bajo: averigua si es una oportunidad o el reflejo de sus problemas de ventas." },
+    ],
+    lesson: `## La idea
+Que los coches del futuro sean eléctricos parece claro. Qué empresa ganará dinero fabricándolos, no. Fabricar coches exige **fábricas carísimas, márgenes estrechos y una competencia feroz**, y la llegada de los fabricantes chinos ha cambiado las reglas del precio. Esta propuesta sirve para separar la tecnología ganadora de la empresa ganadora: no siempre coinciden.
+
+## Las opciones
+- **TSLA**: el pionero del eléctrico, valorado como una tecnológica.
+- **BYDDY**: el gigante chino, valorado como un fabricante.
+- **TM**: el mayor del mundo, con la apuesta híbrida.
+- **VOW3, STLAM**: los grandes grupos europeos en plena transición.
+
+## Qué investigar antes de decidir
+1. Compara el **PER** de las cinco en la ficha: verás diferencias enormes. Pregúntate qué justifica pagar tanto más por una que por otra.
+2. Busca los **márgenes**: cuánto gana cada empresa por coche vendido. Es la cifra que separa a los que resisten una guerra de precios de los que no.
+3. Investiga los **aranceles** y la competencia china: cambian el mapa de quién puede vender dónde.
+4. Mira la deuda y las inversiones pendientes: la transición cuesta mucho dinero antes de dar beneficios.
+
+> **Idea clave:** una tecnología puede triunfar y arruinar a casi todos los que la fabrican; manda quién gana dinero con cada unidad vendida, no quién vende el futuro.
+
+## Cómo decidir
+Elige entre una y tres. Defiende tu elección con el margen por coche y el PER, no con la marca que más te gusta. Explica qué escenario (una guerra de precios, un cambio de aranceles, una promesa que no llega) te haría vender.
 
 ${AVISO}`,
   },

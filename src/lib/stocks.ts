@@ -170,7 +170,14 @@ export type Range = "3m" | "6m" | "1y" | "2y" | "5y";
 const RANGE_PARAM: Record<Range, string> = { "3m": "3mo", "6m": "6mo", "1y": "1y", "2y": "2y", "5y": "5y" };
 
 /** Histórico diario. Para calcular la media de 200 sesiones se piden siempre al menos 2 años y luego se recorta. */
-export async function fetchHistory(symbol: string, range: Range = "1y"): Promise<History | null> {
+/** Sesiones mínimas para que el histórico sirva para analizar; con menos, la empresa lleva muy poco tiempo cotizando. */
+export const MIN_HISTORY_SESSIONS = 30;
+
+/**
+ * Histórico diario de Yahoo Finance. Devuelve null si el símbolo no existe o tiene menos de `minCandles` sesiones:
+ * los análisis (Recomendación del Club, repaso) exigen 30; la ficha acepta cualquier historial y avisa si es corto.
+ */
+export async function fetchHistory(symbol: string, range: Range = "1y", minCandles = MIN_HISTORY_SESSIONS): Promise<History | null> {
   const sym = symbol.toUpperCase();
   const key = `${sym}:${range === "5y" ? "5y" : "2y"}`;
   const cached = historyCache.get(key);
@@ -180,14 +187,14 @@ export async function fetchHistory(symbol: string, range: Range = "1y"): Promise
       const data: ChartJson = await getJson(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?range=${range === "5y" ? "5y" : "2y"}&interval=1d`, 12000);
       const meta = data.chart?.result?.[0]?.meta;
       const candles = toCandles(data, meta?.currency === "USX" ? 0.01 : 1);
-      if (!meta || candles.length < 30) return null;
+      if (!meta || candles.length < 2) return null;
       hist = { symbol: String(meta.symbol ?? sym), name: String(meta.longName ?? meta.shortName ?? sym), currency: meta.currency === "USX" ? "USD" : String(meta.currency ?? "EUR"), exchange: String(meta.exchangeName ?? ""), candles };
       boundedSet(historyCache, key, { at: Date.now(), data: hist }, 150);
     } catch {
       return null;
     }
   }
-  return hist;
+  return hist.candles.length < minCandles ? null : hist;
 }
 
 /** Número de sesiones que se muestran en el gráfico para cada rango. */
